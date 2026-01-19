@@ -5,14 +5,14 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.base import MIMEBase
 from email.mime.text import MIMEText
 from email import encoders
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import uuid
 from dotenv import load_dotenv
 
 load_dotenv()
 
-app = Flask(__name__)
+app = Flask(__name__, static_url_path='') 
 CORS(app)  # Enables the frontend to talk to this backend
 
 # --- CONFIGURATION (FILL THESE IN) ---
@@ -122,5 +122,15 @@ def process_topsis():
         if os.path.exists(output_path):
             os.remove(output_path)
 
+@app.route('/')
+def serve_index():
+    return send_from_directory('.', 'index.html')
+
+@app.route('/<path:path>')
+def serve_static(path):
+    return send_from_directory('.', path)
+
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    # Update port to utilize the environment's port or default to 5000
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host='0.0.0.0', port=port)

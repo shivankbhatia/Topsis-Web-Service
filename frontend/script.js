@@ -33,7 +33,7 @@ document.getElementById('uploadForm').addEventListener('submit', async function(
 
     try {
         // Inside script.js
-        const response = await fetch('http://127.0.0.1:5000/upload', { // Make sure this matches
+        const response = await fetch('/upload', { 
             method: 'POST',
             body: formData
         });
